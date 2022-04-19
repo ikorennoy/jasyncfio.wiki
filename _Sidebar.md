@@ -4,5 +4,5 @@
 * [Getting Started](Getting-Started)
 * [Jasyncfio API overview](Jasyncfio-API-overview)
     * [EventExecutorGroup](Jasyncfio-API-overview#eventexecutorgroup)
-    * [BufferedFile](Jasyncfio-API-overview#bufferedfile
+    * [BufferedFile](Jasyncfio-API-overview#bufferedfile)
     
