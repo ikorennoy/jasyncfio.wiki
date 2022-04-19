@@ -47,3 +47,13 @@ CompletableFuture<Integer> writeCompletableFuture = bufferedFile.write(0, buffer
 Integer writtenBytes = writeCompletableFuture.get();
 ```
 **Note** that the library does not know how to work with HeapBuffer, so it is very important to use DirectBuffer, otherwise you will get an exception. There is a rationality under this limitation, the standard NIO API, although it knows how to work with HeapBuffer inside itself, allocates DirectBuffer, does a read into it and then makes a copy into a user HeapBuffer. In my opinion this is not very correct, because at first glance it is not obvious that an extra copy is taking place, and this can be extremely expensive from a performance point of view.
+
+Sometimes the data is too big to read or write in one query, then it would be nice to have an offset stored in the internal representation of the file. jasyncfio allows you to work with files in this way. All you have to do is pass -1 to the position parameter, then the file system will take care of the offset.
+```java
+// note that we set position to -1
+// it means that we start write from 0 and the position will be adjusted to written bytes
+Integer written = bufferedFile.write(-1, buffer).get();
+// now we start write from 'written' position and again position will be adjusted
+Integer written2 = bufferedFile.write(-1, buffer).get();
+```
+Note that since this is a rather non-trivial functionality which requires proper synchronization and in order not to incur unnecessary overhead, it has been left to your file system. In other words, it will only work if your filesystem supports seekable files.
