@@ -53,6 +53,8 @@ Integer writtenBytes = writeCompletableFuture.get();
 ```
 **Note** that the library does not know how to work with HeapBuffer, so it is very important to use DirectBuffer, otherwise you will get an exception. There is a rationality under this limitation, the standard NIO API, although it knows how to work with HeapBuffer inside itself, allocates DirectBuffer, does a read into it and then makes a copy into a user HeapBuffer. In my opinion this is not very correct, because at first glance it is not obvious that an extra copy is taking place, and this can be extremely expensive from a performance point of view.
 
+### Track position
+
 Sometimes the data is too big to read or write in one query, then it would be nice to have an offset stored in the internal representation of the file. Jasyncfio allows you to work with files in this way. All you have to do is pass -1 to the position parameter, then the file system will take care of the offset.
 
 ```java
@@ -64,7 +66,8 @@ Integer written2 = bufferedFile.write(-1, buffer).get();
 ```
 **Note**: that since this is a rather non-trivial functionality which requires proper synchronization and in order not to incur unnecessary overhead, it has been left to your file system. In other words, it will only work if your filesystem supports seekable files.
 
-Vector operations are also supported.
+### Vectored operations
+The API is similar to Java NIO.
 
 ```java
 ByteBuffer[] buffers = new ByteBuffer[vectorArraySize];
@@ -73,9 +76,10 @@ for (int i = 0; i < vectorArraySize; i++) {
 }
 Integer writtenBytes = bufferedFile.write(0, buffers).get();
 ```
-The API is similar to Java NIO.
 
-io_uring allows you to pre-register files and buffers in the kernel in order to reduce the overhead per operation. A detailed description can be found on the [io_uring_register man pages](https://manpages.debian.org/unstable/liburing-dev/io_uring_register.2.en.html).
+### Pre-registered buffers
+
+io_uring allows you to pre-register buffers in the kernel in order to reduce the overhead per operation. A detailed description can be found on the [io_uring_register man pages](https://manpages.debian.org/unstable/liburing-dev/io_uring_register.2.en.html).
 
 ```java
 ByteBuffer[] buffers = new ByteBuffer[vectorArraySize];
@@ -88,7 +92,6 @@ Integer writtenBytes = bufferedFile.writeFixed(0, 0, iovecArray).get();
 ```
 **Important**: This is preview API and has a limitation. You can only use it for an EventExecutorGroup with a single io_uring instance.
 
-registered files
-tbd..
+### Pre-registered files
 
-error handling
+Also io_uring allows you to pre-register files. API in development
