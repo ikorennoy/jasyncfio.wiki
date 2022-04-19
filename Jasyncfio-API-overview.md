@@ -65,6 +65,7 @@ Integer written2 = bufferedFile.write(-1, buffer).get();
 **Note**: that since this is a rather non-trivial functionality which requires proper synchronization and in order not to incur unnecessary overhead, it has been left to your file system. In other words, it will only work if your filesystem supports seekable files.
 
 Vector operations are also supported.
+
 ```java
 ByteBuffer[] buffers = new ByteBuffer[vectorArraySize];
 for (int i = 0; i < vectorArraySize; i++) {
@@ -73,3 +74,11 @@ for (int i = 0; i < vectorArraySize; i++) {
 Integer writtenBytes = bufferedFile.write(0, buffers).get();
 ```
 The API is similar to Java NIO.
+
+
+registered buffers + limitation
+tbd...
+registered files
+tbd..
+
+error handling
