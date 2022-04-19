@@ -56,4 +56,4 @@ Integer written = bufferedFile.write(-1, buffer).get();
 // now we start write from 'written' position and again position will be adjusted
 Integer written2 = bufferedFile.write(-1, buffer).get();
 ```
-Note that since this is a rather non-trivial functionality which requires proper synchronization and in order not to incur unnecessary overhead, it has been left to your file system. In other words, it will only work if your filesystem supports seekable files.
+**Note** that since this is a rather non-trivial functionality which requires proper synchronization and in order not to incur unnecessary overhead, it has been left to your file system. In other words, it will only work if your filesystem supports seekable files.
