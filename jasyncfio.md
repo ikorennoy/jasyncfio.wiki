@@ -36,3 +36,5 @@ Once you have finished working with jasyncfio simply call stop, the io_uring fil
 ```java
 eventExecutorGroup.stop();
 ```
+
+## BufferedFile
