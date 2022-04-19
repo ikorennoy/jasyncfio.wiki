@@ -95,3 +95,5 @@ Integer writtenBytes = bufferedFile.writeFixed(0, 0, iovecArray).get();
 ### Pre-registered files
 
 Also io_uring allows you to pre-register files. API in development
+
+## DmaFile
