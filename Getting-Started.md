@@ -1,4 +1,4 @@
-Let's look at a simple example of jasyncfio. All classes will be explained in more detail in the Deep Down section.
+Let's look at a simple example of jasyncfio. All classes will be explained in more detail in the [Deep Down](https://github.com/ikorennoy/jasyncfio/wiki/Deep-Down) section.
 
 ```java
 // create an EventExecutorGroup instance. It encapsulates most of the io_uring configurations
