@@ -1,1 +1,0 @@
-design overview, work with native structures, constants, maybe benchmarks with comparison for different approaches
