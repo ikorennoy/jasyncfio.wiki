@@ -3,3 +3,13 @@ Jasyncfio is a JVM library whose main idea was to provide a convenient interface
 **Note**: the goal of jasyncfio from the beginning was to cover file I/O only. Network I/O and other io_uring features have never been the goal and are very unlikely to be.
 
 The library does not provide a raw interface to io_uring, but replaces everything with understandable abstractions for JVM developers. At the same time, it was a very important task not to hide the possibility of fine-tuning io_uring behind the abstractions, so the user of the library can choose the parameters needed for his workload.
+
+
+## EventExecutorGroup
+EventExecutorGroup is the entry point to jasyncfio. The class encapsulates all work with io_uring configuration. The configuration is done using the builder pattern. In addition to configuration, this class serves to open files. The class is thread safe.
+
+For some workloads you can simply use the default configuration 
+```java
+EventExecutorGroup eventExecutorGroup = EventExecutorGroup.initDefault();
+```
+For an overview of the default configuration, see the source code [EventExecutorGroup.Builder](https://github.com/ikorennoy/jasyncfio/blob/master/src/main/java/one/jasyncfio/EventExecutorGroup.java#L164).
