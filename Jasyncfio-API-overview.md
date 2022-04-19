@@ -79,7 +79,7 @@ Integer writtenBytes = bufferedFile.write(0, buffers).get();
 
 ### Pre-registered buffers
 
-io_uring allows you to pre-register buffers in the kernel in order to reduce the overhead per operation. A detailed description can be found on the [io_uring_register man pages](https://manpages.debian.org/unstable/liburing-dev/io_uring_register.2.en.html).
+io_uring allows you to pre-register buffers in the kernel in order to reduce the overhead per operation. A detailed description can be found on the io_uring_register [man pages](https://manpages.debian.org/unstable/liburing-dev/io_uring_register.2.en.html).
 
 ```java
 ByteBuffer[] buffers = new ByteBuffer[vectorArraySize];
