@@ -5,4 +5,5 @@
 * [Jasyncfio API overview](Jasyncfio-API-overview)
     * [EventExecutorGroup](Jasyncfio-API-overview#eventexecutorgroup)
     * [BufferedFile](Jasyncfio-API-overview#bufferedfile)
+    * [DmaFile](Jasyncfio-API-overview#dmafile)
     
