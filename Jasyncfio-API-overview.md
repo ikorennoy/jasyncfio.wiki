@@ -75,9 +75,19 @@ Integer writtenBytes = bufferedFile.write(0, buffers).get();
 ```
 The API is similar to Java NIO.
 
+io_uring allows you to pre-register files and buffers in the kernel in order to reduce the overhead per operation. A detailed description can be found on the [io_uring_register man pages](https://manpages.debian.org/unstable/liburing-dev/io_uring_register.2.en.html).
 
-registered buffers + limitation
-tbd...
+```java
+ByteBuffer[] buffers = new ByteBuffer[vectorArraySize];
+for (int i = 0; i < vectorArraySize; i++) {
+    buffers[i] = ByteBuffer.allocateDirect(1024);
+}
+// register buffers returns iovecArray, so we need to use this iovec array in write/read fixed calls
+IovecArray iovecArray = eventExecutorGroup.registerBuffers(buffers).get();
+Integer writtenBytes = bufferedFile.writeFixed(0, 0, iovecArray).get();
+```
+**Important**: This is preview API and has a limitation. You can only use it for an EventExecutorGroup with a single io_uring instance.
+
 registered files
 tbd..
 
