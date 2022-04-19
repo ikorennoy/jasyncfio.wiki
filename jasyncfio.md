@@ -16,11 +16,23 @@ For an overview of the default configuration, see the source code [EventExecutor
 
 For more complex configurations, use the builder
 ```java
-        EventExecutorGroup eventExecutorGroup = EventExecutorGroup.builder()
-                .numberOfRings(1)
-                .entries(256)
-                .ioRingSetupIoPoll()
-                .ioRingSetupSqPoll(2000)
-                .build();
+EventExecutorGroup eventExecutorGroup = EventExecutorGroup.builder()
+        .numberOfRings(1)
+        .entries(256)
+        .ioRingSetupIoPoll()
+        .ioRingSetupSqPoll(2000)
+        .build();
 ```
 You can read more about configuration options on the io_uring_setup [man pages](https://manpages.debian.org/unstable/liburing-dev/io_uring_setup.2.en.html) or in the java doc for the builder.
+
+Once you have the EventExecutorGroup instance it means that jasyncfio is fully operational and you can open files
+```java
+CompletableFuture<BufferedFile> bufferedFileCompletableFuture = eventExecutorGroup
+        .openBufferedFile(filePath, OpenOption.CREATE, OpenOption.WRITE_ONLY);
+CompletableFuture<DmaFile> dmaFileCompletableFuture = eventExecutorGroup
+        .openDmaFile(filePath, OpenOption.READ_WRITE);
+```
+Once you have finished working with jasyncfio simply call stop, the io_uring file descriptor will be closed and all memory allocated for submission and completion queues will be freed.
+```java
+eventExecutorGroup.stop();
+```
