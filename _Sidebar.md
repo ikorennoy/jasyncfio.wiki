@@ -2,5 +2,5 @@
 
 * [Home](Home)
 * [Getting Started](Getting-Started)
-* **[Deep Down](Deep-Down)**
+* **Deep Down**
     * [What is io_uring?](What-is-io-uring)
