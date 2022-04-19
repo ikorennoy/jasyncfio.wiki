@@ -6,7 +6,7 @@
     * [EventExecutorGroup](Jasyncfio-API-overview#eventexecutorgroup)
     * [BufferedFile](Jasyncfio-API-overview#bufferedfile)
     * [DmaFile](Jasyncfio-API-overview#dmafile)
-* Performance(Performance)
+* [Performance](Performance)
     * [Design](Performance#design)
     * [Benchmarks](Performance#benchmarks)
     
