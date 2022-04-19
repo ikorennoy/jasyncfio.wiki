@@ -6,3 +6,4 @@ Jasyncfio similar to Java NIO API, but comes in two kinds:
 
 1. BufferedFile - similar to Java NIO API, but asynchronous. Regular file backed by operation system page cache
 2. DmaFile - O_DIRECT file asynchronous API
+
