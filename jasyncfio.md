@@ -13,3 +13,14 @@ For some workloads you can simply use the default configuration
 EventExecutorGroup eventExecutorGroup = EventExecutorGroup.initDefault();
 ```
 For an overview of the default configuration, see the source code [EventExecutorGroup.Builder](https://github.com/ikorennoy/jasyncfio/blob/master/src/main/java/one/jasyncfio/EventExecutorGroup.java#L164).
+
+For more complex configurations, use the builder
+```java
+        EventExecutorGroup eventExecutorGroup = EventExecutorGroup.builder()
+                .numberOfRings(1)
+                .entries(256)
+                .ioRingSetupIoPoll()
+                .ioRingSetupSqPoll(2000)
+                .build();
+```
+You can read more about configuration options on the io_uring_setup [man pages](https://manpages.debian.org/unstable/liburing-dev/io_uring_setup.2.en.html) or in the java doc for the builder.
