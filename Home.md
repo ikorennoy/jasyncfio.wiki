@@ -14,4 +14,4 @@ io_uring is based on a circular buffer that is divided into a submission queue (
 
 [[ https://raw.githubusercontent.com/ikorennoy/jasyncfio/docs/wiki/deep/io_uring.png ]]
 
-This design allows you to minimize the number of syscalls, and in certain configurations to make system calls _without a single syscall_. This became especially relevant after the discovery of the Spectre and Meltdown vulnerabilities.
+This design allows you to minimize the number of syscalls, and in certain configurations to make I/O _without a single syscall_. This became especially relevant after the discovery of the Spectre and Meltdown vulnerabilities.
