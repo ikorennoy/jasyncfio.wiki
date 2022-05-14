@@ -1,6 +1,20 @@
-mega page about performance
+Since io_uring was originally designed as a high-performance API, one of the most important tasks of jasyncfio was not to lose that performance. 
+
+This section will show the general approaches that have been used to ensure that the jasyncfio library produces the performance closest to raw io_uring.
 
 # Design
+
+## Memory
+
+One of the basic rules of performance is to use as little memory as possible. Less memory per operation, higher performance, especially for managed runtime like JVM.
+
+To follow this rule, jasyncfio allocates as few objects per hot path as possible. For all operations the return object is CompletableFuture<Integer>.  These are essentially the only allocations in the hot path.
+
+All jasyncfio operations are thread safe, and no explicit synchronization is used.
+
+Internally, there is an event loop that reads user operations from the MPSC queue ([JCTools](https://github.com/JCTools/JCTools) shadowed to lib jar). The IntObjectHashMap from the netty project is used to store CompletableFuture while request in progress, which does not make unnecessary allocations unlike the standard HashMap.
+
+## Work with native code
 
 design overview, work with native structures, constants, maybe benchmarks with comparison for different approaches
 
