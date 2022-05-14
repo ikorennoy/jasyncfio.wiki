@@ -104,4 +104,4 @@ This way of working imposes some limitations. The application has to manage the 
 
 Jasyncfio provides an API that allows you to allocate aligned memory and work with DmaFile.
 
-Read more about O_DIRECT [DIRECT I/O](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/global_file_system/s1-manage-direct-io)
+Read more about [DIRECT I/O](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/global_file_system/s1-manage-direct-io)
