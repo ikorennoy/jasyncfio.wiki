@@ -8,7 +8,7 @@ This section will show the general approaches that have been used to ensure that
 
 One of the basic rules of performance is to use as little memory as possible. Less memory per operation, higher performance, especially for managed runtime like JVM.
 
-To follow this rule, jasyncfio allocates as few objects per hot path as possible. For all operations the return object is CompletableFuture<Integer>.  These are essentially the only allocations in the hot path.
+To follow this rule, jasyncfio allocates as few objects per hot path as possible. For all operations the return object is `CompletableFuture<Integer>`.  These are essentially the only allocations in the hot path.
 
 All jasyncfio operations are thread safe, and no explicit synchronization is used.
 
