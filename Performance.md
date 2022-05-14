@@ -12,7 +12,7 @@ To follow this rule, jasyncfio allocates as few objects per hot path as possible
 
 All jasyncfio operations are thread safe, and no explicit synchronization is used.
 
-Internally, there is an event loop that reads user operations from the MPSC queue ([JCTools](https://github.com/JCTools/JCTools) shadowed to library jar). The IntObjectHashMap from the netty project is used to store CompletableFuture while request in progress, which does not make unnecessary allocations unlike the standard HashMap.
+Internally, there is an event loop that reads user operations from the MPSC queue ([JCTools](https://github.com/JCTools/JCTools) shadowed to library jar). The [IntObjectHashMap](https://netty.io/4.1/api/io/netty/util/collection/IntObjectHashMap.html) from the netty project is used to store `CompletableFuture` while request in progress, which does not make unnecessary allocations unlike the standard HashMap.
 
 ## Work with native code
 
