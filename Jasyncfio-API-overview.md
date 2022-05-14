@@ -97,3 +97,11 @@ Integer writtenBytes = bufferedFile.writeFixed(0, 0, iovecArray).get();
 Also io_uring allows you to pre-register files. API in development
 
 ## DmaFile
+
+DmaFile are the files that were opened with the **O_DIRECT** parameter. This means that the page cache of file system will not be involved in the I/O and you will work directly with the raw device. 
+
+This way of working imposes some limitations. The application has to manage the caches itself. Reads and writes are done by memory blocks and there are also alignment restrictions on the memory.
+
+Jasyncfio provides an API that allows you to allocate aligned memory and work with DmaFile.
+
+Read more about O_DIRECT [DIRECT I/O](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/global_file_system/s1-manage-direct-io)
