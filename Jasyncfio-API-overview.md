@@ -106,7 +106,7 @@ Jasyncfio provides an API that allows you to allocate aligned memory and work wi
 
 Read more about [DIRECT I/O](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/global_file_system/s1-manage-direct-io)
 
-DmaFile essentially supports all the same operations as BufferedFile, with the difference that you need to take aligned buffers.
+DmaFile essentially supports all the same operations as BufferedFile, with the difference that you need to take aligned buffers and you can read/write blocks of memory.
 
 ```java
 // allocate aligned buffer
