@@ -16,7 +16,15 @@ Internally, there is an event loop that reads user operations from the MPSC queu
 
 ## Native code
 
-design overview, work with native structures, constants, maybe benchmarks with comparison for different approaches
+To work with io_uring and with file I/O you need a lot of constants which are available in C libraries. 
+
+Since the JVM does not directly support native calls, you must use JNI to handle io_uring and file I/O constants in general. As we know, JNI calls are much slower than regular java calls, so widespread use of JNI can seriously degrade performance. 
+
+To reduce the overhead of working with native constants through JNI, jasyncfio creates a private static field for each constant, so calling native constants is no different from regular constants in java code.
+
+Also, to work with completion and submission queues io_uring needs to be able to work with native memory.
+
+One approach would be to move the event loop into native code, work with memory from native code, and only return results to java code. But, this approach would have a significant impact on performance. So in jasyncfio the event loop is in the java code and the memory handling is done through Unsafe methods, which significantly increases performance because these methods are essentially intrinsic to the JVM and work fast enough.
 
 # Benchmarks
 
