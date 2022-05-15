@@ -28,5 +28,9 @@ One approach would be to move the event loop into native code, work with memory 
 
 # Benchmarks
 
+The jasyncfio library was originally created as a high-performance library to utilize io_uring capabilities. Also, the library supports various io_uring configurations, such as I/O polling, submission queue polling, buffer and file registration ([https://github.com/ikorennoy/jasyncfio/issues/32](WIP)). 
+
+Making correct benchmarks is quite a challenge. All benchmarks, which will be described below, aim to get the maximum number of operations per second, and the benchmark is aio/t/one-core-peak.sh. This test allows us to show the overhead of the library and how close it is to what you can get using the bare io_uring interface.
+
 desktop and server benchmarks, tables, bar charts with comparison for different ring sizes and enabled modes
 
