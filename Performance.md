@@ -34,3 +34,6 @@ Making correct benchmarks is quite a challenge. All benchmarks, which will be de
 
 desktop and server benchmarks, tables, bar charts with comparison for different ring sizes and enabled modes
 
+different io depth and batch size with simple config (tables and bars)
+
+comparison between same io depth and size but for different options
