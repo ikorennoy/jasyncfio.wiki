@@ -24,7 +24,7 @@ To reduce the overhead of working with native constants through JNI, jasyncfio c
 
 Also, to work with completion and submission queues io_uring needs to be able to work with native memory.
 
-One approach would be to move the event loop into native code, work with memory from native code, and only return results to java code. But, this approach would have a significant impact on performance. So in jasyncfio the event loop is in the java code and the memory handling is done through Unsafe methods, which significantly increases performance because these methods are essentially intrinsic to the JVM and work fast enough.
+One approach would be to move the event loop into native code, work with memory from native code, and only return results to java code. But, this approach would have a significant impact on performance. So in jasyncfio the event loop is in the java code and the memory handling is done through `Unsafe` methods, which significantly increases performance because these methods are essentially intrinsic to the JVM and work fast enough.
 
 # Benchmarks
 
