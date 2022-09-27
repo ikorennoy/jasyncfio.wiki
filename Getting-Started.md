@@ -1,7 +1,7 @@
 Let's look at a simple example of jasyncfio. All classes will be explained in more detail in the [Deep Down](https://github.com/ikorennoy/jasyncfio/wiki/Deep-Down) section.
 
 ```java
-// create an EventExecutorGroup instance. It encapsulates most of the io_uring configurations
+// create an EventExecutor instance. It encapsulates most of the io_uring configurations
 EventExecutor eventExecutor = EventExecutor.initDefault();
 // open the file, note that all I/O operations are asynchronous
 CompletableFuture<BufferedFile> bufferedFileCompletableFuture = BufferedFile.open(Paths.get("path/to/file"), eventExecutor);
