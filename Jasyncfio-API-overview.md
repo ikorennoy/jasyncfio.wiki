@@ -5,50 +5,47 @@ Jasyncfio is a JVM library whose main idea was to provide a convenient interface
 The library does not provide a raw interface to io_uring, but replaces everything with understandable abstractions for JVM developers. At the same time, it was a very important task not to hide the possibility of fine-tuning io_uring behind the abstractions, so the user of the library can choose the parameters needed for his workload.
 
 
-## EventExecutorGroup
-EventExecutorGroup is the entry point to jasyncfio. The class encapsulates all work with io_uring configuration. The configuration is done using the builder pattern. In addition to configuration, this class serves to open files. The class is thread safe.
+## EventExecutor
+EventExecutor is the entry point to jasyncfio. The class encapsulates all work with io_uring configuration. The configuration is done using the builder pattern. The class is thread safe.
 
 For some workloads you can simply use the default configuration.
 
 ```java
-EventExecutorGroup eventExecutorGroup = EventExecutorGroup.initDefault();
+EventExecutor eventExecutor = EventExecutor.initDefault();
 ```
-For an overview of the default configuration, see the source code [EventExecutorGroup.Builder](https://github.com/ikorennoy/jasyncfio/blob/master/src/main/java/one/jasyncfio/EventExecutorGroup.java#L164).
+For an overview of the default configuration, see the source code [EventExecutor.Builder](https://github.com/ikorennoy/jasyncfio/blob/master/src/main/java/one/jasyncfio/EventExecutor.java#L21).
 
 For more complex configurations, use the builder.
 
 ```java
-EventExecutorGroup eventExecutorGroup = EventExecutorGroup.builder()
-        .numberOfRings(1)
-        .entries(256)
-        .ioRingSetupIoPoll()
-        .ioRingSetupSqPoll(2000)
-        .build();
+EventExecutor eventExecutor = EventExecutor.builder()
+         .entries(128)
+         .ioRingSetupSqPoll(1000)
+         .ioRingSetupCqSize(256)
+         .build();
 ```
 You can read more about configuration options on the io_uring_setup [man pages](https://manpages.debian.org/unstable/liburing-dev/io_uring_setup.2.en.html) or in the java doc for the builder.
 
-Once you have the EventExecutorGroup instance it means that jasyncfio is fully operational and you can open files.
+Once you have the EventExecutor instance it means that jasyncfio is fully operational and you can open files.
 
 ```java
-CompletableFuture<BufferedFile> bufferedFileCompletableFuture = eventExecutorGroup
-        .openBufferedFile(filePath, OpenOption.CREATE, OpenOption.WRITE_ONLY);
-CompletableFuture<DmaFile> dmaFileCompletableFuture = eventExecutorGroup
-        .openDmaFile(filePath, OpenOption.READ_WRITE);
+CompletableFuture<BufferedFile> bufferedFileCompletableFuture
+                = BufferedFile.open(Paths.get("path/to/file"), eventExecutor, OpenOption.READ_WRITE);
 ```
-Once you have finished working with jasyncfio simply call stop, the io_uring file descriptor will be closed and all memory allocated for submission and completion queues will be freed.
+Once you have finished working with jasyncfio simply call close(), the io_uring file descriptor will be closed and all memory allocated for submission and completion queues will be freed. EventExecutor implements AutoCloseable interface.
 
 ```java
-eventExecutorGroup.stop();
+eventExecutorGroup.close();
 ```
 
 ## BufferedFile
 BufferedFile is one of two abstractions over files. A BufferedFile is a file which runs through the page cache of the operating system. This is usually what most users need to work with files, as the operating system encapsulates all the complexity of the raw device.
 
-Once you have the BufferedFile instance through the EventExecutorGroup you can read or write data.
+Once you have the BufferedFile instance through the EventExecutor you can read or write data.
 
 ```java
 ByteBuffer buffer = ByteBuffer.allocateDirect(1024);
-CompletableFuture<Integer> writeCompletableFuture = bufferedFile.write(0, buffer);
+CompletableFuture<Integer> writeCompletableFuture = bufferedFile.write(buffer, 0);
 Integer writtenBytes = writeCompletableFuture.get();
 ```
 **Note** that the library does not know how to work with HeapBuffer, so it is very important to use DirectBuffer, otherwise you will get an exception. There is a rationality under this limitation, the standard NIO API, although it knows how to work with HeapBuffer inside itself, allocates DirectBuffer, does a read into it and then makes a copy into a user HeapBuffer. In my opinion this is not very correct, because at first glance it is not obvious that an extra copy is taking place, and this can be extremely expensive from a performance point of view.
@@ -74,27 +71,16 @@ ByteBuffer[] buffers = new ByteBuffer[vectorArraySize];
 for (int i = 0; i < vectorArraySize; i++) {
     buffers[i] = ByteBuffer.allocateDirect(1024);
 }
-Integer writtenBytes = bufferedFile.write(0, buffers).get();
+Integer writtenBytes = bufferedFile.write(buffers, 0).get();
 ```
 
 ### Pre-registered buffers
 
-io_uring allows you to pre-register buffers in the kernel in order to reduce the overhead per operation. A detailed description can be found on the io_uring_register [man pages](https://manpages.debian.org/unstable/liburing-dev/io_uring_register.2.en.html).
-
-```java
-ByteBuffer[] buffers = new ByteBuffer[vectorArraySize];
-for (int i = 0; i < vectorArraySize; i++) {
-    buffers[i] = ByteBuffer.allocateDirect(1024);
-}
-// register buffers returns iovecArray, so we need to use this iovec array in write/read fixed calls
-IovecArray iovecArray = eventExecutorGroup.registerBuffers(buffers).get();
-Integer writtenBytes = bufferedFile.writeFixed(0, 0, iovecArray).get();
-```
-**Important**: This is preview API and has a limitation. You can only use it for an EventExecutorGroup with a single io_uring instance.
+tbd
 
 ### Pre-registered files
 
-Also io_uring allows you to pre-register files. API in development
+tbd
 
 ## DmaFile
 
@@ -110,6 +96,6 @@ DmaFile essentially supports all the same operations as BufferedFile, with the d
 
 ```java
 // allocate aligned buffer
-ByteBuffer alignedByteBuffer = MemoryUtils.allocateAlignedByteBuffer(512, DmaFile.DEFAULT_ALIGNMENT);
-Integer written = dmaFile.write(0, 512, alignedByteBuffer).get();
+ByteBuffer alignedByteBuffer = MemoryUtils.allocateAlignedByteBuffer(pageSize, pageSize);
+Integer written = dmaFile.write(0, pageSize, alignedByteBuffer).get();
 ```
