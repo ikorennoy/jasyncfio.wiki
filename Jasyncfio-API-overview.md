@@ -97,5 +97,5 @@ DmaFile essentially supports all the same operations as BufferedFile, with the d
 ```java
 // allocate aligned buffer
 ByteBuffer alignedByteBuffer = MemoryUtils.allocateAlignedByteBuffer(pageSize, pageSize);
-Integer written = dmaFile.write(0, pageSize, alignedByteBuffer).get();
+Integer written = dmaFile.write(alignedByteBuffer, 0, pageSize).get();
 ```
