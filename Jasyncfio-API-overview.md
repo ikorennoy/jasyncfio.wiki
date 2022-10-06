@@ -39,7 +39,7 @@ eventExecutorGroup.close();
 ```
 
 ## AsyncFile
-AsyncFile is the main abstraction over files. A AsyncFile is a file that runs through the page cache of the operating system o operate directly on the device depending on OpenOption.
+AsyncFile is the main abstraction over files. AsyncFile is a file that runs through the page cache of the operating system o operate directly on the device depending on OpenOption.
 
 Once you have the AsyncFile instance through the EventExecutor you can read or write data.
 
