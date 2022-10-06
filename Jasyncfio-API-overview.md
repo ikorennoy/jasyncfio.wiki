@@ -29,8 +29,8 @@ You can read more about configuration options on the io_uring_setup [man pages](
 Once you have the EventExecutor instance it means that jasyncfio is fully operational and you can open files.
 
 ```java
-CompletableFuture<BufferedFile> bufferedFileCompletableFuture
-                = BufferedFile.open(Paths.get("path/to/file"), eventExecutor, OpenOption.READ_WRITE);
+CompletableFuture<AsyncFile> asyncFileCompletableFuture
+                = AsyncFile.open(Paths.get("path/to/file"), eventExecutor, OpenOption.READ_WRITE);
 ```
 Once you have finished working with jasyncfio simply call close(), the io_uring file descriptor will be closed and all memory allocated for submission and completion queues will be freed. EventExecutor implements AutoCloseable interface.
 
@@ -38,14 +38,14 @@ Once you have finished working with jasyncfio simply call close(), the io_uring 
 eventExecutorGroup.close();
 ```
 
-## BufferedFile
-BufferedFile is one of two abstractions over files. A BufferedFile is a file which runs through the page cache of the operating system. This is usually what most users need to work with files, as the operating system encapsulates all the complexity of the raw device.
+## AsyncFile
+AsyncFile is the main abstraction over files. A AsyncFile is a file that runs through the page cache of the operating system o operate directly on the device depending on OpenOption.
 
-Once you have the BufferedFile instance through the EventExecutor you can read or write data.
+Once you have the AsyncFile instance through the EventExecutor you can read or write data.
 
 ```java
 ByteBuffer buffer = ByteBuffer.allocateDirect(1024);
-CompletableFuture<Integer> writeCompletableFuture = bufferedFile.write(buffer, 0);
+CompletableFuture<Integer> writeCompletableFuture = asyncFile.write(buffer, 0);
 Integer writtenBytes = writeCompletableFuture.get();
 ```
 **Note** that the library does not know how to work with HeapBuffer, so it is very important to use DirectBuffer, otherwise you will get an exception. There is a rationality under this limitation, the standard NIO API, although it knows how to work with HeapBuffer inside itself, allocates DirectBuffer, does a read into it and then makes a copy into a user HeapBuffer. In my opinion this is not very correct, because at first glance it is not obvious that an extra copy is taking place, and this can be extremely expensive from a performance point of view.
@@ -57,9 +57,9 @@ Sometimes the data is too big to read or write in one query, then it would be ni
 ```java
 // note that we set position to -1
 // it means that we start write from 0 and the position will be adjusted to written bytes
-Integer written = bufferedFile.write(-1, buffer).get();
+Integer written = asyncFile.write(-1, buffer).get();
 // now we start write from 'written' position and again position will be adjusted
-Integer written2 = bufferedFile.write(-1, buffer).get();
+Integer written2 = asyncFile.write(-1, buffer).get();
 ```
 **Note**: that since this is a rather non-trivial functionality which requires proper synchronization and in order not to incur unnecessary overhead, it has been left to your file system. In other words, it will only work if your filesystem supports seekable files.
 
@@ -71,7 +71,7 @@ ByteBuffer[] buffers = new ByteBuffer[vectorArraySize];
 for (int i = 0; i < vectorArraySize; i++) {
     buffers[i] = ByteBuffer.allocateDirect(1024);
 }
-Integer writtenBytes = bufferedFile.write(buffers, 0).get();
+Integer writtenBytes = asyncFile.write(buffers, 0).get();
 ```
 
 ### Pre-registered buffers
@@ -82,20 +82,3 @@ tbd
 
 tbd
 
-## DmaFile
-
-DmaFile are the files that were opened with the **O_DIRECT** parameter. This means that the page cache of file system will not be involved in the I/O and you will work directly with the raw device. 
-
-This way of working imposes some limitations. The application has to manage the caches itself. Reads and writes are done by memory blocks and there are also alignment restrictions on the memory.
-
-Jasyncfio provides an API that allows you to allocate aligned memory and work with DmaFile.
-
-Read more about [DIRECT I/O](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/global_file_system/s1-manage-direct-io)
-
-DmaFile essentially supports all the same operations as BufferedFile, with the difference that you need to take aligned buffers and you can read/write only blocks of memory.
-
-```java
-// allocate aligned buffer
-ByteBuffer alignedByteBuffer = MemoryUtils.allocateAlignedByteBuffer(pageSize, pageSize);
-Integer written = dmaFile.write(alignedByteBuffer, 0, pageSize).get();
-```
