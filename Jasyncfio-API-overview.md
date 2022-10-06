@@ -86,7 +86,7 @@ EventExecutor executor = EventExecutor.builder()
         .build();
 ```
 
-Please note that since the library uses two io_uring instances inside for polled I/O and for normal RingBuf the number of registered RingBuf will also be two, therefore twice as much memory is used.
+Please note that since the library uses two io_uring instances inside for polled I/O and for normal the number of registered RingBuf will also be two, therefore twice as much memory is used.
 
 Then, when the RingBuf is registered, you need to open the file with the same EventExecutor instance with which you registered the RingBuf in order to use the feature:
 
@@ -105,7 +105,6 @@ try (BufRingResult bufRingResult = asyncFile.readFixedBuffer(-1).get()) {
     ex.printStackTrace();
 }
 ```
-
 As soon as you read into one of the registered buffers you get a BufRingResult object.
 
 It encapsulates the buffer and the result of the read.
