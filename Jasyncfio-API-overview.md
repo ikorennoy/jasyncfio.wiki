@@ -76,7 +76,42 @@ Integer writtenBytes = asyncFile.write(buffers, 0).get();
 
 ### Pre-registered buffers
 
-tbd
+Jasyncfio does not support classic pre-registered buffers. Instead, the library supports the new RingBuffer, which has been available since Linux kernel version 5.19.
+
+To use BufRing when creating an EventExecutor, you need to specify how many buffers you want and what size:
+```java
+EventExecutor executor = EventExecutor.builder()
+        .entries(512)
+        .withBufRing(512, 8192)
+        .build();
+```
+
+Please note that since the library uses two io_uring instances inside for polled I/O and for normal RingBuf the number of registered RingBuf will also be two, therefore twice as much memory is used.
+
+Then, when the RingBuf is registered, you need to open the file with the same EventExecutor instance with which you registered the RingBuf in order to use the feature:
+
+```java
+AsyncFile asyncFile = AsyncFile.open(path, executor, OpenOption.READ_WRITE).get();
+```
+
+You can now read using RingBuf:
+
+```java
+try (BufRingResult bufRingResult = asyncFile.readFixedBuffer(-1).get()) {
+    bufRingResult.getBuffer().flip();
+    // your code
+            
+} catch (Exception ex) {
+    ex.printStackTrace();
+}
+```
+
+As soon as you read into one of the registered buffers you get a BufRingResult object.
+
+It encapsulates the buffer and the result of the read.
+
+**Important, after you have finished working with the BufRingResult you have to close it, otherwise the Linux kernel will not be able to read into this buffer anymore**.
+
 
 ### Pre-registered files
 
