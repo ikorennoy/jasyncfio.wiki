@@ -111,6 +111,16 @@ It encapsulates the buffer and the result of the read.
 
 **Important, after you have finished working with the BufRingResult you have to close it, otherwise the Linux kernel will not be able to read into this buffer anymore**.
 
+In case RingBuf runs out of buffers, you will get the following error when you try to read:
+
+```
+Exception in thread "main" java.util.concurrent.ExecutionException: java.io.IOException: Error code: 105; message: No buffer space available
+	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:357)
+	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:1908)
+	at one.jasyncfio.test.Main.main(Main.java:26)
+Caused by: java.io.IOException: Error code: 105; message: No buffer space available
+```
+
 
 ### Pre-registered files
 
