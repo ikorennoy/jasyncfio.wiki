@@ -4,8 +4,8 @@ Let's look at a simple example of jasyncfio. All classes will be explained in mo
 // create an EventExecutor instance. It encapsulates most of the io_uring configurations
 EventExecutor eventExecutor = EventExecutor.initDefault();
 // open the file, note that all I/O operations are asynchronous
-CompletableFuture<BufferedFile> bufferedFileCompletableFuture = BufferedFile.open(Paths.get("path/to/file"), eventExecutor);
-BufferedFile file = bufferedFileCompletableFuture.get();
+CompletableFuture<AsyncFile> asyncFileCompletableFuture = AsyncFile.open(Paths.get("path/to/file"), eventExecutor);
+AsyncFilefile = asyncFileCompletableFuture.get();
 ByteBuffer byteBuffer = ByteBuffer.allocateDirect(1024);
 // read from position 0 to allocated buffer
 CompletableFuture<Integer> readCompletableFuture = file.read(byteBuffer);
