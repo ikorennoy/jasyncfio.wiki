@@ -4,7 +4,7 @@ The main goal of the library design was to provide a minimalistic asynchronous A
 
 
 ## A brief look at io_uring
-This is a relatively new family of Linux Kernel system calls that allows other system calls to be executed asynchronously and with minimal syscall overhead. The API was mainly developed by Jens Axboe of Meta.
+This is a relatively new family of Linux Kernel system calls that allows other system calls to be executed asynchronously and with minimal syscall overhead.
 
 io_uring is based on a circular buffer that is divided into a submission queue (SQ) and a completion queue (CQ), which are used to send queries to the kernel and receive results accordingly.
 
