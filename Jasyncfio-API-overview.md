@@ -82,7 +82,8 @@ To use BufRing when creating an EventExecutor, you need to specify how many buff
 ```java
 EventExecutor executor = EventExecutor.builder()
         .entries(512)
-        .withBufRing(512, 8192)
+        .addBufRing(512, 8192, (short) 0)
+        .addBufRing(512, 4096, (short) 1)
         .build();
 ```
 
@@ -97,7 +98,8 @@ AsyncFile asyncFile = AsyncFile.open(path, executor, OpenOption.READ_WRITE).get(
 You can now read using RingBuf:
 
 ```java
-try (BufRingResult bufRingResult = asyncFile.readFixedBuffer(-1).get()) {
+// read into BufRing with id=0
+try (BufRingResult bufRingResult = asyncFile.readFixedBuffer(-1, (short) 0).get()) {
     bufRingResult.getBuffer().flip();
     // your code
             
