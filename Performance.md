@@ -32,8 +32,8 @@ The jasyncfio library was originally created as a high-performance library to ut
 
 Making correct benchmarks is quite a challenge. All benchmarks, which will be described below, aim to get the maximum number of operations per second, and the benchmark is aio/t/one-core-peak.sh. This test allows us to show the overhead of the library and how close it is to what you can get using the bare io_uring interface.
 
-desktop and server benchmarks, tables, bar charts with comparison for different ring sizes and enabled modes
+`desktop and server benchmarks, tables, bar charts with comparison for different ring sizes and enabled modes`
 
-different io depth and batch size with simple config (tables and bars)
+`different io depth and batch size with simple config (tables and bars)`
 
-comparison between same io depth and size but for different options
+`comparison between same io depth and size but for different options`
